@@ -49,6 +49,13 @@ def validate(entry: str) -> None:
     for step in ("drops", "Macerate", "Patch-test"):
         if step not in entry:
             raise ValueError(f"missing recipe step: {step}")
+    # Proportions must stay followable: 28 drops total in 8.5 ml.
+    drops = sum(
+        int(ch) for i, ch in enumerate(entry)
+        if ch.isdigit() and i > 0 and entry[i - 1].isalpha()
+    )
+    if drops != 28:
+        raise ValueError(f"drop counts total {drops}, recipe is built for 28")
 
 
 def emit() -> Path:
